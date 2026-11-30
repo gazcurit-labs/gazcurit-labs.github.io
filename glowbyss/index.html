@@ -4,21 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLOWBYSS — Gazcurit Labs</title>
+<meta name="description" content="GLOWBYSS: ricochet glowing orbs through the deep sea. A mobile arcade roguelite by Gazcurit Labs.">
+<link rel="icon" href="icon.svg">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #1585ad, #0b1622 70%); color: #eaf4f4; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
-  .orb { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #ffffff, #7ff5ff 35%, #38d9f2 60%, #0b6683); box-shadow: 0 0 60px #5cf0ff; border: 10px solid #061424; }
-  h1 { font-size: 40px; margin: 22px 0 4px; letter-spacing: 1px; }
-  p { margin: 6px 0; color: #c3d5dc; }
-  a { color: #5cf0ff; }
+  html { background: #071421; }
+  :root { --ink: #061424; --foam: #eaf4f4; --soft: #9cb2bf; --glow: #5cf0ff; --gold: #f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--foam); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-align: center;
+    background: radial-gradient(900px 600px at 50% 18%, #1f9cc4 0%, #0e5277 38%, #0b2a44 62%, #071421 100%); background-attachment: fixed; }
+  .bubbles span { position: fixed; bottom: -40px; border: 2px solid #ffffff30; border-radius: 50%; animation: rise linear infinite; pointer-events: none; }
+  @keyframes rise { to { transform: translateY(-115vh); } }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; position: relative; }
+  .icon { width: 200px; height: 200px; margin: 0 auto; border-radius: 22.37%; overflow: hidden; box-shadow: 0 26px 60px -12px #000e, 0 0 0 1px #ffffff26, 0 0 90px #5cf0ff66; animation: bob 5s ease-in-out infinite; }
+  .icon img { width: 100%; height: 100%; display: block; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+  h1 { font-size: clamp(44px, 9vw, 72px); letter-spacing: 3px; margin: 34px 0 4px; font-weight: 900; text-shadow: 0 6px 0 var(--ink), 0 0 40px #5cf0ff55; }
+  .tag { font-size: 20px; color: #d2e4ea; margin: 0 0 22px; }
+  .pill { display: inline-block; font-size: 14px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: #2ee6a622; color: #2ee6a6; box-shadow: inset 0 0 0 1px #2ee6a655; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 48px 0 40px; text-align: left; }
+  .f { padding: 18px; border-radius: 22px; background: #0a2033aa; border: 1px solid #ffffff14; }
+  .f b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .f span { color: var(--soft); font-size: 15px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; margin-bottom: 10px; border: 4px solid var(--ink); }
+  .links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 800; padding: 12px 22px; border-radius: 16px; color: var(--ink); background: linear-gradient(180deg, #ffd36b, var(--gold)); box-shadow: 0 5px 0 #b8892a, 0 10px 22px -6px #f2c14e88; }
+  .btn.ghost { background: #ffffff12; color: var(--foam); box-shadow: inset 0 0 0 1px #ffffff26; }
+  footer { margin-top: 56px; color: var(--soft); font-size: 14px; }
+  a { color: var(--glow); }
+  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } .icon { width: 168px; height: 168px; } }
 </style>
 </head>
 <body>
+<div class="bubbles"><span style="left:12%;width:16px;height:16px;animation-duration:18s"></span><span style="left:34%;width:9px;height:9px;animation-duration:12s;animation-delay:-5s"></span><span style="left:71%;width:20px;height:20px;animation-duration:22s;animation-delay:-9s"></span><span style="left:88%;width:11px;height:11px;animation-duration:15s;animation-delay:-2s"></span></div>
 <main>
-  <div class="orb"></div>
+  <div class="icon"><img src="icon.svg" alt="GLOWBYSS app icon"></div>
   <h1>GLOWBYSS</h1>
-  <p>Ricochet glowing orbs through the deep sea.</p>
-  <p><a href="privacy.html">Privacy Policy</a> · <a href="mailto:gazcurit@gmail.com">Support</a></p>
-  <p><a href="../">Gazcurit Labs</a></p>
+  <p class="tag">Ricochet glowing orbs through the deep sea.</p>
+  <span class="pill">Coming soon · iOS &amp; Android</span>
+
+  <div class="features">
+    <div class="f"><div class="dot" style="background:radial-gradient(circle at 38% 35%,#fff,#7ff5ff 35%,#38d9f2 65%)"></div><b>Aim and ricochet</b><span>Line up a shot and watch your orbs bounce off every wall and shell.</span></div>
+    <div class="f"><div class="dot" style="background:#f2c14e"></div><b>Pick your build</b><span>Choose upgrade cards between waves and stack wild combos.</span></div>
+    <div class="f"><div class="dot" style="background:#ff6b5a"></div><b>Dive deeper</b><span>Nine ocean zones from the sunny shallows to the deepest trench, a boss in each, and a daily challenge.</span></div>
+  </div>
+
+  <div class="links"><a class="btn ghost" href="privacy.html">Privacy policy</a><a class="btn ghost" href="mailto:gazcurit@gmail.com">Support</a><a class="btn ghost" href="../">Gazcurit Labs</a></div>
+  <footer>© 2026 Gazcurit Labs</footer>
 </main>
 </body>
 </html>
