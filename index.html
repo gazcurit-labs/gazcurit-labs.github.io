@@ -3,33 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gazcurit Labs</title>
+<title>Gazcurit Labs — small, bright mobile games</title>
+<meta name="description" content="Gazcurit Labs is an independent studio making small, bright mobile games.">
+<link rel="icon" href="glowbyss/icon.svg">
 <style>
-  body { margin: 0; min-height: 100vh; background: #0b1622; color: #eaf4f4; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 22px; }
-  h1 { font-size: 40px; margin: 0 0 6px; letter-spacing: 1px; }
-  .tag { color: #9cb2bf; margin: 0 0 40px; }
-  .game { display: flex; gap: 20px; align-items: center; padding: 20px; border-radius: 20px; background: #10283d; border: 2px solid #1a3042; }
-  .orb { flex: none; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #ffffff, #7ff5ff 35%, #38d9f2 60%, #0b6683); box-shadow: 0 0 28px #5cf0ff; border: 6px solid #061424; }
-  .game h2 { margin: 0; font-size: 24px; }
-  .game p { margin: 2px 0; color: #c3d5dc; }
-  a { color: #5cf0ff; }
-  footer { margin-top: 48px; color: #9cb2bf; font-size: 14px; }
+  html { background: #070f18; }
+  :root { --ink: #061424; --deep: #0b1622; --foam: #eaf4f4; --soft: #9cb2bf; --glow: #5cf0ff; --gold: #f2c14e; --coral: #ff6b5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--foam); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 700px at 15% -10%, #1585ad55, transparent 60%), radial-gradient(900px 600px at 110% 20%, #ff6b5a22, transparent 60%), linear-gradient(180deg, #0c2236 0%, var(--deep) 55%, #070f18 100%); background-attachment: fixed; }
+  .bubbles span { position: fixed; bottom: -40px; border: 2px solid #ffffff2a; border-radius: 50%; animation: rise linear infinite; pointer-events: none; }
+  @keyframes rise { to { transform: translateY(-115vh); } }
+  main { max-width: 920px; margin: 0 auto; padding: 64px 24px 48px; position: relative; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .mark { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fff, #7ff5ff 32%, #38d9f2 58%, #0b6683); border: 5px solid var(--ink); box-shadow: 0 0 26px #5cf0ff99; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -0.5px; }
+  .lead { color: var(--soft); font-size: 19px; margin: 0 0 56px; }
+  h2 { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--soft); margin: 0 0 16px; font-weight: 700; }
+  .card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 28px; border-radius: 32px;
+    background: linear-gradient(160deg, #13324dcc, #0d2236cc); border: 1px solid #ffffff14; box-shadow: 0 30px 60px -20px #000c, inset 0 1px 0 #ffffff12; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: -40% auto auto -20%; width: 420px; height: 420px; background: radial-gradient(circle, #5cf0ff33, transparent 65%); pointer-events: none; }
+  .icon { position: relative; width: 148px; height: 148px; border-radius: 22.37%; overflow: hidden; box-shadow: 0 18px 40px -8px #000d, 0 0 0 1px #ffffff1f, 0 0 50px #5cf0ff40; transition: transform .25s ease; }
+  .icon img { width: 100%; height: 100%; display: block; }
+  .card:hover .icon { transform: translateY(-4px) rotate(-2deg); }
+  .title { font-size: 34px; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 6px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .pill { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #ffffff12; color: var(--foam); }
+  .pill.soon { background: #2ee6a622; color: #2ee6a6; }
+  .desc { color: #c3d5dc; margin: 0 0 20px; max-width: 46ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 800; padding: 12px 22px; border-radius: 16px; color: var(--ink); background: linear-gradient(180deg, #ffd36b, var(--gold)); box-shadow: 0 5px 0 #b8892a, 0 10px 22px -6px #f2c14e88; transition: transform .1s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b8892a; }
+  .btn.ghost { background: #ffffff10; color: var(--foam); box-shadow: inset 0 0 0 1px #ffffff26; }
+  footer { margin-top: 64px; color: var(--soft); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  a { color: var(--glow); }
+  @media (max-width: 620px) { .card { grid-template-columns: 1fr; text-align: center; justify-items: center; } .pills, .actions { justify-content: center; } .icon { width: 132px; height: 132px; } }
 </style>
 </head>
 <body>
+<div class="bubbles"><span style="left:8%;width:14px;height:14px;animation-duration:19s"></span><span style="left:27%;width:8px;height:8px;animation-duration:13s;animation-delay:-6s"></span><span style="left:63%;width:18px;height:18px;animation-duration:23s;animation-delay:-11s"></span><span style="left:84%;width:10px;height:10px;animation-duration:16s;animation-delay:-3s"></span></div>
 <main>
-  <h1>Gazcurit Labs</h1>
-  <p class="tag">Small, bright mobile games.</p>
-  <div class="game">
-    <div class="orb"></div>
+  <header><div class="mark"></div><h1>Gazcurit Labs</h1></header>
+  <p class="lead">An independent studio making small, bright games for your pocket.</p>
+
+  <h2>Games</h2>
+  <article class="card">
+    <a class="icon" href="glowbyss/"><img src="glowbyss/icon.svg" alt="GLOWBYSS app icon"></a>
     <div>
-      <h2><a href="glowbyss/">GLOWBYSS</a></h2>
-      <p>Ricochet glowing orbs through the deep sea.</p>
-      <p><a href="glowbyss/privacy.html">Privacy Policy</a></p>
+      <p class="title">GLOWBYSS</p>
+      <div class="pills"><span class="pill">Arcade</span><span class="pill">Roguelite</span><span class="pill soon">Coming soon · iOS &amp; Android</span></div>
+      <p class="desc">Ricochet glowing orbs through the deep sea, crack shells, pick upgrades and dive deeper with every run.</p>
+      <div class="actions"><a class="btn" href="glowbyss/">Game page</a><a class="btn ghost" href="glowbyss/privacy.html">Privacy policy</a></div>
     </div>
-  </div>
-  <footer>Contact: <a href="mailto:gazcurit@gmail.com">gazcurit@gmail.com</a></footer>
+  </article>
+
+  <footer><span>© 2026 Gazcurit Labs</span><span>Contact: <a href="mailto:gazcurit@gmail.com">gazcurit@gmail.com</a></span></footer>
 </main>
 </body>
 </html>
