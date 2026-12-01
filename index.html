@@ -3,77 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gazcurit Labs — small, bright mobile games</title>
-<meta name="description" content="Gazcurit Labs is an independent studio making small, bright mobile games.">
-<link rel="icon" href="glowbyss/icon.svg">
+<title>GAZCURIT Labs — games</title>
+<meta name="description" content="Mobile games by GAZCURIT Labs: GLOWBYSS and KOLA: Beyond 12262. Game pages and privacy policies.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="GAZCURIT Labs — games">
+<meta property="og:description" content="Mobile games by GAZCURIT Labs: GLOWBYSS and KOLA: Beyond 12262.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  html { background: #070f18; }
-  :root { --ink: #061424; --deep: #0b1622; --foam: #eaf4f4; --soft: #9cb2bf; --glow: #5cf0ff; --gold: #f2c14e; --coral: #ff6b5a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; color: var(--foam); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(1200px 700px at 15% -10%, #1585ad55, transparent 60%), radial-gradient(900px 600px at 110% 20%, #ff6b5a22, transparent 60%), linear-gradient(180deg, #0c2236 0%, var(--deep) 55%, #070f18 100%); background-attachment: fixed; }
-  .bubbles span { position: fixed; bottom: -40px; border: 2px solid #ffffff2a; border-radius: 50%; animation: rise linear infinite; pointer-events: none; }
-  @keyframes rise { to { transform: translateY(-115vh); } }
-  main { max-width: 920px; margin: 0 auto; padding: 64px 24px 48px; position: relative; }
-  header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .mark { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fff, #7ff5ff 32%, #38d9f2 58%, #0b6683); border: 5px solid var(--ink); box-shadow: 0 0 26px #5cf0ff99; }
-  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -0.5px; }
-  .lead { color: var(--soft); font-size: 19px; margin: 0 0 56px; }
-  h2 { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--soft); margin: 0 0 16px; font-weight: 700; }
-  .card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 28px; border-radius: 32px;
-    background: linear-gradient(160deg, #13324dcc, #0d2236cc); border: 1px solid #ffffff14; box-shadow: 0 30px 60px -20px #000c, inset 0 1px 0 #ffffff12; overflow: hidden; }
-  .card::before { content: ""; position: absolute; inset: -40% auto auto -20%; width: 420px; height: 420px; background: radial-gradient(circle, #5cf0ff33, transparent 65%); pointer-events: none; }
-  .card + .card { margin-top: 20px; }
-  .card.kola { background: linear-gradient(160deg, #34265acc, #1c1530cc); }
-  .card.kola::before { background: radial-gradient(circle, #f28a3540, transparent 65%); }
-  .card.kola .icon { box-shadow: 0 18px 40px -8px #000d, 0 0 0 1px #ffffff1f, 0 0 50px #f28a3555; }
-  .card.kola:hover .icon { transform: translateY(-4px) rotate(2deg); }
-  .title small { font-size: 18px; font-weight: 800; letter-spacing: .5px; color: #62f2d4; margin-left: 8px; }
-  .icon { position: relative; width: 148px; height: 148px; border-radius: 22.37%; overflow: hidden; box-shadow: 0 18px 40px -8px #000d, 0 0 0 1px #ffffff1f, 0 0 50px #5cf0ff40; transition: transform .25s ease; }
-  .icon img { width: 100%; height: 100%; display: block; }
-  .card:hover .icon { transform: translateY(-4px) rotate(-2deg); }
-  .title { font-size: 34px; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 6px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-  .pill { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #ffffff12; color: var(--foam); }
-  .pill.soon { background: #2ee6a622; color: #2ee6a6; }
-  .desc { color: #c3d5dc; margin: 0 0 20px; max-width: 46ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; text-decoration: none; font-weight: 800; padding: 12px 22px; border-radius: 16px; color: var(--ink); background: linear-gradient(180deg, #ffd36b, var(--gold)); box-shadow: 0 5px 0 #b8892a, 0 10px 22px -6px #f2c14e88; transition: transform .1s; }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b8892a; }
-  .btn.ghost { background: #ffffff10; color: var(--foam); box-shadow: inset 0 0 0 1px #ffffff26; }
-  footer { margin-top: 64px; color: var(--soft); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  a { color: var(--glow); }
-  @media (max-width: 620px) { .card { grid-template-columns: 1fr; text-align: center; justify-items: center; } .pills, .actions { justify-content: center; } .icon { width: 132px; height: 132px; } }
+  :root { --bg: #ffffff; --ink: #121212; --muted: #5a5a5a; --accent: #7ab51d; --art-ink: #18220f; --leaf-1: #9ccc3c; --leaf-2: #7ab51d; --leaf-3: #5d9418; --flower: #f7b3c2; --flower-center: #fde3e9; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .shell { width: min(100%, 72rem); margin-inline: auto; padding: clamp(3.5rem, 9vh, 6rem) 1.5rem 2rem; }
+  .hero { text-align: center; }
+  .hero h1 { margin: 0; font-size: clamp(3rem, 12vw, 8.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; }
+  .hero p { margin: 1rem 0 0; font-size: clamp(1rem, 2.5vw, 1.5rem); }
+  .lab-badge { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.2em 0.85em 0.2em 0.6em; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--bg); box-shadow: 2px 3px 0 var(--ink); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .lab-badge svg { width: 1.5em; height: 1.5em; overflow: visible; }
+  .lab-badge__liquid { fill: var(--accent); }
+  .lab-badge__bubble { fill: var(--flower); animation: bubble-rise 2.6s ease-in infinite; }
+  .lab-badge__bubble + .lab-badge__bubble { animation-delay: 1.3s; }
+  @keyframes bubble-rise { 0%, 20% { opacity: 0; transform: translateY(0); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9px); } }
+  .section { margin-top: clamp(2.5rem, 7vh, 4rem); }
+  .section h2 { margin: 0 0 1.25rem; font-size: 1rem; font-weight: 650; color: var(--muted); text-align: center; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 20rem)); grid-auto-rows: 1fr; justify-content: center; gap: 1.25rem; }
+  .tile { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; overflow: clip; border: 3px solid var(--ink); border-radius: 1.25rem; background: var(--bg); box-shadow: 4px 5px 0 var(--ink); }
+  .tile__cover { position: relative; display: grid; place-items: center; aspect-ratio: 460 / 215; border-bottom: 3px solid var(--ink); overflow: hidden; }
+  .tile__cover svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tile__cover img { position: relative; width: 6.25rem; height: 6.25rem; border: 3px solid var(--ink); border-radius: 22.37%; box-shadow: 3px 4px 0 var(--ink); background: var(--ink); }
+  .tile__cover--glowbyss { background: #1585ad; }
+  .tile__cover--kola { background: #34265a; }
+  .tile__status { position: absolute; top: 0.65rem; left: 0.65rem; padding: 0.15rem 0.55rem; border: 1.5px solid var(--art-ink); border-radius: 999px; background: var(--flower-center); color: var(--art-ink); font-size: 0.65rem; font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tile__body { min-height: 10.5rem; padding: 1rem; }
+  .tile h3 { min-height: 2.4em; margin: 0; font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.2; }
+  .tile p { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; padding: 0; list-style: none; }
+  .tags li { padding: 0 0.5em; border: 2px solid var(--ink); border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .tags li:first-child { background: var(--accent); color: var(--art-ink); box-shadow: 1.5px 2px 0 var(--ink); }
+  .tile__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0.85rem; border-top: 2px solid var(--ink); list-style: none; }
+  .tile__links li { display: flex; flex: 1 1 8.5rem; min-width: 0; }
+  .link { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 48px; padding: 0.5rem; border: 2px solid var(--ink); border-radius: 0.65rem; text-decoration: none; font-size: 0.8125rem; font-weight: 700; transition: background-color 160ms, color 160ms; }
+  .link span { flex: 1; min-width: 0; }
+  .link small { display: block; color: var(--muted); font-size: 0.7rem; font-weight: 400; }
+  .link i { font-style: normal; font-size: 1.1rem; transition: transform 160ms; }
+  .contact { display: flex; justify-content: center; margin-top: clamp(2.5rem, 7vh, 4rem); }
+  .pillbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; padding: 0.3rem; border: 3px solid var(--ink); border-radius: 999px; background: var(--bg); box-shadow: 4px 5px 0 var(--ink); }
+  .pillbar a { display: grid; place-items: center; min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 700; transition: background-color 160ms; }
+  .pillbar a:first-child { background: var(--accent); color: var(--art-ink); border: 2.5px solid var(--ink); }
+  .copy { margin: 1.5rem 0 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  .tar { display: block; width: 100%; height: clamp(70px, 11vw, 130px); margin-top: 1rem; }
+  @media (hover: hover) {
+    .link:hover { background: var(--accent); color: var(--art-ink); }
+    .link:hover small { color: var(--art-ink); }
+    .link:hover i { transform: translate(2px, -2px); }
+    .pillbar a:not(:first-child):hover { background: var(--leaf-1); color: var(--art-ink); }
+  }
+  @media (max-width: 600px) { .shell { padding-inline: 1rem; } .tiles { grid-template-columns: minmax(0, 20rem); } .pillbar a { padding-inline: 0.8rem; font-size: 0.85rem; } }
+  @media (prefers-reduced-motion: reduce) { .lab-badge__bubble { animation: none; opacity: 0; } .link, .link i, .pillbar a { transition: none; } }
 </style>
 </head>
 <body>
-<div class="bubbles"><span style="left:8%;width:14px;height:14px;animation-duration:19s"></span><span style="left:27%;width:8px;height:8px;animation-duration:13s;animation-delay:-6s"></span><span style="left:63%;width:18px;height:18px;animation-duration:23s;animation-delay:-11s"></span><span style="left:84%;width:10px;height:10px;animation-duration:16s;animation-delay:-3s"></span></div>
-<main>
-  <header><div class="mark"></div><h1>Gazcurit Labs</h1></header>
-  <p class="lead">An independent studio making small, bright games for your pocket.</p>
+<div class="shell">
+  <header class="hero">
+    <h1>GAZCURIT</h1>
+    <p>
+      <span class="lab-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="lab-badge__liquid" stroke="none" d="M7.2 14h9.6l3.6 4.6a1.5 1.5 0 0 1-1.2 2.4H4.8a1.5 1.5 0 0 1-1.2-2.4Z"/>
+          <circle class="lab-badge__bubble" cx="10.5" cy="17.5" r="1.2" stroke-width="1.4"/>
+          <circle class="lab-badge__bubble" cx="14" cy="18" r="0.9" stroke-width="1.4"/>
+          <path d="M9 3h6M10 3v6.2L3.6 18.6A1.5 1.5 0 0 0 4.8 21h14.4a1.5 1.5 0 0 0 1.2-2.4L14 9.2V3"/>
+        </svg>
+        Labs
+      </span>
+    </p>
+  </header>
 
-  <h2>Games</h2>
-  <article class="card">
-    <a class="icon" href="glowbyss/"><img src="glowbyss/icon.svg" alt="GLOWBYSS app icon"></a>
-    <div>
-      <p class="title">GLOWBYSS</p>
-      <div class="pills"><span class="pill">Arcade</span><span class="pill">Roguelite</span><span class="pill soon">Coming soon · iOS &amp; Android</span></div>
-      <p class="desc">Ricochet glowing orbs through the deep sea, crack shells, pick upgrades and dive deeper with every run.</p>
-      <div class="actions"><a class="btn" href="glowbyss/">Game page</a><a class="btn ghost" href="glowbyss/privacy.html">Privacy policy</a></div>
+  <main class="section" aria-labelledby="games-title">
+    <h2 id="games-title">Mobile games</h2>
+    <div class="tiles">
+      <article class="tile">
+        <div class="tile__cover tile__cover--glowbyss">
+          <svg class="deco" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#bffbff" stroke-width="3" opacity=".55"><circle cx="62" cy="160" r="14"/><circle cx="96" cy="118" r="7"/><circle cx="378" cy="62" r="11"/><circle cx="405" cy="150" r="18"/><circle cx="352" cy="176" r="6"/></g>
+            <path d="M0 196 C60 182 110 204 170 192 S290 180 340 194 S420 204 460 190 V215 H0 Z" fill="#0b4a6e" stroke="#121212" stroke-width="3"/>
+          </svg>
+          <img src="glowbyss/icon.svg" alt="" width="100" height="100">
+          <span class="tile__status">Coming soon</span>
+        </div>
+        <div class="tile__body">
+          <h3>GLOWBYSS</h3>
+          <p>Ricochet glowing orbs through the deep sea, crack shells, pick upgrades and dive deeper with every run.</p>
+          <ul class="tags" aria-label="Genre and platforms"><li>Roguelite</li><li>Arcade</li><li>iOS &amp; Android</li></ul>
+        </div>
+        <ul class="tile__links" aria-label="GLOWBYSS links">
+          <li><a class="link" href="glowbyss/"><span>Game page<small>About the game</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a class="link" href="glowbyss/privacy.html"><span>Privacy<small>Policy · EN / RU</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </article>
+
+      <article class="tile">
+        <div class="tile__cover tile__cover--kola">
+          <svg class="deco" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="#fff3d6" opacity=".8"><path d="M70 50 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M392 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M360 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M110 130 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+            <g stroke="#121212" stroke-width="3"><ellipse cx="230" cy="330" rx="330" ry="160" fill="#7a4f3c"/><ellipse cx="230" cy="330" rx="270" ry="130" fill="#d4622f"/><ellipse cx="230" cy="330" rx="210" ry="100" fill="#f28a35"/><ellipse cx="230" cy="330" rx="150" ry="72" fill="#ffc24a"/></g>
+          </svg>
+          <img src="kola/icon.png" alt="" width="100" height="100">
+          <span class="tile__status">Coming soon</span>
+        </div>
+        <div class="tile__body">
+          <h3>KOLA: Beyond 12262</h3>
+          <p>Dig from the Kola Superdeep Borehole all the way to the centre of the Earth, past the real 12,262 m record.</p>
+          <ul class="tags" aria-label="Genre and platforms"><li>Casual</li><li>Digging</li><li>iOS &amp; Android</li></ul>
+        </div>
+        <ul class="tile__links" aria-label="KOLA links">
+          <li><a class="link" href="kola/"><span>Game page<small>About the game</small></span><i aria-hidden="true">→</i></a></li>
+          <li><a class="link" href="kola/privacy.html"><span>Privacy<small>Policy · EN / RU</small></span><i aria-hidden="true">→</i></a></li>
+        </ul>
+      </article>
     </div>
-  </article>
+  </main>
 
-  <article class="card kola">
-    <a class="icon" href="kola/"><img src="kola/icon.png" alt="KOLA app icon"></a>
-    <div>
-      <p class="title">KOLA<small>Beyond 12262</small></p>
-      <div class="pills"><span class="pill">Casual</span><span class="pill">Idle digging</span><span class="pill soon">Coming soon · iOS &amp; Android</span></div>
-      <p class="desc">Dig from the Kola Superdeep Borehole all the way to the centre of the Earth: upgrade your drill, break harder rock and pass the real 12,262 m record.</p>
-      <div class="actions"><a class="btn" href="kola/">Game page</a><a class="btn ghost" href="kola/privacy.html">Privacy policy</a></div>
-    </div>
-  </article>
-
-  <footer><span>© 2026 Gazcurit Labs</span><span>Contact: <a href="mailto:gazcurit@gmail.com">gazcurit@gmail.com</a></span></footer>
-</main>
+  <footer>
+    <nav class="contact" aria-label="Contact">
+      <div class="pillbar">
+        <a href="mailto:gazcurit@gmail.com">Support</a>
+        <a href="https://gazcurit.com/" target="_blank" rel="noopener noreferrer" title="gazcurit.com (opens in a new tab)">gazcurit.com ↗</a>
+      </div>
+    </nav>
+    <p class="copy">© 2026 GAZCURIT Labs · <a href="mailto:gazcurit@gmail.com">gazcurit@gmail.com</a></p>
+  </footer>
+</div>
+<svg class="tar" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 58 C120 40 220 70 340 56 S560 30 700 50 S930 74 1060 52 S1300 34 1440 50 V130 H0 Z" fill="#090909"/>
+  <path d="M300 57 c-6 0 -10 -14 -10 -26 a10 10 0 0 1 20 0 c0 12 -4 26 -10 26z M1010 56 c-5 0 -8 -11 -8 -20 a8 8 0 0 1 16 0 c0 9 -3 20 -8 20z" fill="#090909"/>
+  <path d="M160 64 C300 52 420 70 560 60" stroke="#363636" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
 </body>
 </html>
